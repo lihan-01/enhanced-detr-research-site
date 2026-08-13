@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Enhanced DETR Research Explorer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Enhanced DETR</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span><span class="sr-only">展开导航</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="页面导航">
+        <a href="#architecture">模型结构</a>
+        <a href="#results">实验结果</a>
+        <a href="#ablation">消融实验</a>
+        <a href="#visuals">检测对比</a>
+        <a href="#reproducibility">复现说明</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span></span> PRIVATE RESEARCH WORKSPACE</div>
+          <h1>多尺度融合与<br /><em>空间—频率建模</em>的<br />增强型 DETR</h1>
+          <p class="hero-lede">
+            面向复杂场景目标检测，将 <strong>MSFE</strong>、<strong>DMHA</strong> 与
+            <strong>FFCM</strong> 沿 DETR 信息流协同部署，兼顾小目标表征、注意力选择性与全局频域交互。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#architecture">探索模型结构 <span>↘</span></a>
+            <a class="button button-ghost" href="https://github.com/lihan-01/enhanced-detr-msfe-dmha-ffcm" target="_blank" rel="noreferrer">查看私有代码仓库</a>
+          </div>
+          <p class="scope-note">本页面展示研究题目、方法概览、实验结果与代码入口；论文全文暂不公开。</p>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="增强型DETR三维概念结构">
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="detector-stage" aria-hidden="true">
+            <div class="device-card device-input">
+              <span class="device-kicker">INPUT</span>
+              <div class="device-screen">
+                <div class="camera-ring"></div>
+                <div class="scan-line"></div>
+              </div>
+              <small>复杂场景图像</small>
+            </div>
+            <div class="signal-line signal-a"><b></b></div>
+            <div class="model-stack">
+              <div class="stack-layer layer-back">ResNet-50</div>
+              <div class="stack-layer layer-mid">MSFE</div>
+              <div class="stack-layer layer-front">
+                <span>DMHA</span>
+                <span>FFCM</span>
+              </div>
+            </div>
+            <div class="signal-line signal-b"><b></b></div>
+            <div class="device-card device-output">
+              <span class="device-kicker">OUTPUT</span>
+              <div class="output-screen">
+                <i></i><i></i><i></i>
+              </div>
+              <small>检测框 · 类别 · 置信度</small>
+            </div>
+          </div>
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+          <div class="hero-badge badge-one"><strong>+4.2</strong><span>COCO AP</span></div>
+          <div class="hero-badge badge-two"><strong>+5.8</strong><span>COCO AP<sub>S</sub></span></div>
+        </div>
+
+        <div class="metric-strip reveal" aria-label="关键实验指标">
+          <article><span>COCO AP</span><strong data-count="46.3">46.3</strong><small>Baseline 42.1</small></article>
+          <article><span>COCO AP<sub>S</sub></span><strong data-count="26.4">26.4</strong><small>提升 5.8 点</small></article>
+          <article><span>KITTI AP</span><strong data-count="66.9">66.9</strong><small>COCO-style protocol</small></article>
+          <article><span>模块组合</span><strong>3</strong><small>MSFE · DMHA · FFCM</small></article>
+        </div>
+      </section>
+
+      <section id="architecture" class="section-shell section-block">
+        <div class="section-heading reveal">
+          <div><span class="section-index">01</span><p class="eyebrow">ARCHITECTURE</p></div>
+          <h2>从输入到输出，<br />每项改进都有明确位置</h2>
+          <p>沿数据流梳理完整模型，悬停或点击模块可查看其作用。结构表达依据研究实现重新绘制。</p>
+        </div>
+
+        <div class="architecture-board reveal" role="group" aria-label="增强型DETR模型流程图">
+          <div class="arch-rail" aria-hidden="true"></div>
+          <button class="arch-node node-input" data-module="input" type="button">
+            <span class="node-number">00</span><b>图像输入</b><small>多尺度复杂场景</small>
+          </button>
+          <button class="arch-node node-backbone" data-module="backbone" type="button">
+            <span class="node-number">01</span><b>ResNet-50</b><small>C2 · C3 · C4 · C5</small>
+          </button>
+          <button class="arch-node node-msfe active" data-module="msfe" type="button">
+            <span class="node-number">02</span><b>MSFE</b><small>CBAM + 4×BiFPN</small><em>改进 A</em>
+          </button>
+          <button class="arch-node node-encoder" data-module="encoder" type="button">
+            <span class="node-number">03</span><b>Transformer Encoder</b><small>DMHA + FFCM × 6</small><em>改进 B / C</em>
+          </button>
+          <button class="arch-node node-decoder" data-module="decoder" type="button">
+            <span class="node-number">04</span><b>Transformer Decoder</b><small>DMHA + FFN × 6</small><em>改进 B</em>
+          </button>
+          <button class="arch-node node-head" data-module="head" type="button">
+            <span class="node-number">05</span><b>Prediction Head</b><small>类别 + 边界框</small>
+          </button>
+        </div>
+
+        <div class="module-detail reveal" id="module-detail" aria-live="polite">
+          <div class="detail-label">SELECTED MODULE <span>02</span></div>
+          <div>
+            <h3>MSFE · Multi-Scale Feature Enhancement</h3>
+            <p>对四级ResNet特征分别施加CBAM，再通过四层BiFPN进行双向加权融合，补足原始DETR对浅层空间细节利用不足的问题。</p>
+          </div>
+          <div class="detail-specs"><span><b>INPUT</b>C2–C5</span><span><b>OUTPUT</b>P5 fused</span><span><b>FOCUS</b>Small objects</span></div>
+        </div>
+
+        <div class="module-grid">
+          <article class="module-card reveal">
+            <span class="module-code">MSFE</span><div class="module-icon multi-scale" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h3>多尺度特征增强</h3><p>四级特征注意力校准与双向加权融合，提升尺度敏感表征。</p><small>主要贡献：+2.6 AP / +2.8 AP<sub>S</sub></small>
+          </article>
+          <article class="module-card reveal">
+            <span class="module-code">DMHA</span><div class="module-icon attention" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>差分多头注意力</h3><p>计算两组注意力响应之差，抑制共享背景噪声并强化目标相关区域。</p><small>部署：编码器自注意力 + 解码器两类注意力</small>
+          </article>
+          <article class="module-card reveal">
+            <span class="module-code">FFCM</span><div class="module-icon frequency" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <h3>空间—频率混合</h3><p>结合双尺度深度卷积与二维FFT，在编码器中完成局部—全局特征变换。</p><small>定位：仅替换编码器FFN</small>
+          </article>
+        </div>
+      </section>
+
+      <section id="results" class="section-shell section-block">
+        <div class="section-heading reveal">
+          <div><span class="section-index">02</span><p class="eyebrow">CONTROLLED RESULTS</p></div>
+          <h2>结果不只展示“更高”，<br />也展示提升来自哪里</h2>
+          <p>核心结论以同一研究协议下的DETR基线为参照。点击数据集切换指标。</p>
+        </div>
+
+        <div class="results-panel reveal">
+          <div class="dataset-tabs" role="tablist" aria-label="选择数据集">
+            <button class="dataset-tab active" type="button" data-dataset="coco" role="tab" aria-selected="true">MS COCO 2017</button>
+            <button class="dataset-tab" type="button" data-dataset="kitti" role="tab" aria-selected="false">KITTI / COCO-style</button>
+          </div>
+          <div class="chart-legend"><span class="legend-baseline">DETR baseline</span><span class="legend-proposed">Proposed</span></div>
+          <div id="metric-chart" class="metric-chart" aria-label="基线模型与改进模型指标对比图"></div>
+          <div class="result-callout">
+            <span>PRIMARY FINDING</span>
+            <p id="result-summary">完整模型在COCO上达到 <strong>46.3 AP</strong>，相对基线提升4.2点；小目标指标AP<sub>S</sub>提升5.8点。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ablation" class="section-shell section-block">
+        <div class="section-heading reveal">
+          <div><span class="section-index">03</span><p class="eyebrow">ABLATION & TRADE-OFF</p></div>
+          <h2>三项改进分别有效，<br />组合后达到最高性能</h2>
+          <p>用全因子消融区分独立贡献与组合效果，同时诚实呈现参数量与速度代价。</p>
+        </div>
+
+        <div class="ablation-layout">
+          <article class="ablation-card reveal">
+            <div class="card-heading"><div><span>FULL FACTORIAL</span><h3>组件消融实验</h3></div><div class="metric-switch"><button class="active" type="button" data-metric="AP">AP</button><button type="button" data-metric="APS">AP<sub>S</sub></button></div></div>
+            <div id="ablation-chart" class="ablation-chart" aria-label="组件消融实验柱状图"></div>
+          </article>
+          <article class="tradeoff-card reveal">
+            <div class="card-heading"><div><span>ACCURACY / EFFICIENCY</span><h3>精度—复杂度权衡</h3></div></div>
+            <div id="tradeoff-plot" class="tradeoff-plot" aria-label="参数量与精度权衡散点图"></div>
+            <p>FFCM带来主要参数开销。当前方案以精度为优先目标，<strong>不是轻量化模型</strong>。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="visuals" class="section-shell section-block">
+        <div class="section-heading reveal">
+          <div><span class="section-index">04</span><p class="eyebrow">QUALITATIVE COMPARISON</p></div>
+          <h2>拖动滑块，直接观察<br />基线与改进模型的差异</h2>
+          <p>这些图片只用于定性观察，不替代数据集上的定量评测。</p>
+        </div>
+
+        <div class="visual-selector reveal" role="tablist" aria-label="选择检测场景">
+          <button class="scene-button active" type="button" data-scene="street">城市街道</button>
+          <button class="scene-button" type="button" data-scene="urban">拥挤路口</button>
+          <button class="scene-button" type="button" data-scene="uav">俯视小目标</button>
+          <button class="scene-button" type="button" data-scene="field">远距离目标</button>
+        </div>
+
+        <figure class="comparison-frame reveal">
+          <div class="comparison-shell" id="comparison-shell">
+            <img id="baseline-image" src="assets/street_baseline.jpg" alt="DETR基线检测结果" />
+            <div class="proposed-layer" id="proposed-layer"><img id="proposed-image" src="assets/street_proposed.jpg" alt="改进模型检测结果" /></div>
+            <div class="comparison-divider" id="comparison-divider"><span>↔</span></div>
+            <div class="image-tag tag-baseline">BASELINE</div><div class="image-tag tag-proposed">PROPOSED</div>
+            <input id="comparison-range" type="range" min="0" max="100" value="50" aria-label="拖动比较基线模型与改进模型" />
+          </div>
+          <figcaption id="scene-caption"><strong>城市街道：</strong>改进模型对远处车辆与右侧行人给出额外检测，并提高主要车辆的置信度。</figcaption>
+        </figure>
+
+        <div class="failure-section reveal">
+          <div class="failure-copy"><span class="warning-dot"></span><p class="eyebrow">FAILURE CASES</p><h3>保留失败案例，避免只展示有利结果</h3><p>严重遮挡可能导致低置信度漏检；阴影区域可能触发误检。后续工作将关注遮挡增强、难负样本挖掘和置信度校准。</p></div>
+          <div class="failure-gallery">
+            <figure><img src="assets/failure_missed_occluded_proposed.jpg" alt="严重遮挡导致漏检的失败案例" /><figcaption>Missed occluded object</figcaption></figure>
+            <figure><img src="assets/failure_false_positive_proposed.jpg" alt="阴影导致误检的失败案例" /><figcaption>Shadow-induced false positive</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="reproducibility" class="section-shell section-block">
+        <div class="section-heading reveal">
+          <div><span class="section-index">05</span><p class="eyebrow">REPRODUCIBILITY</p></div>
+          <h2>代码、环境与结果边界<br />集中说明</h2>
+          <p>在缺少原始权重和日志的情况下，不把“代码已整理”写成“结果已重新复现”。</p>
+        </div>
+
+        <div class="repro-grid">
+          <article class="environment-card reveal"><span>ENVIRONMENT</span><h3>报告实验环境</h3><dl><div><dt>Framework</dt><dd>PyTorch 2.1.0</dd></div><div><dt>Python</dt><dd>3.10</dd></div><div><dt>CUDA</dt><dd>12.1</dd></div><div><dt>Backbone</dt><dd>ResNet-50</dd></div><div><dt>Epochs</dt><dd>300</dd></div><div><dt>Seed</dt><dd>42</dd></div></dl></article>
+          <article class="command-card reveal"><span>QUICK START</span><h3>训练入口</h3><pre><code>bash scripts/train_coco.sh \
+  /path/to/coco \
+  outputs/coco_full</code></pre><button class="copy-command" type="button" data-copy="bash scripts/train_coco.sh /path/to/coco outputs/coco_full">复制命令</button></article>
+          <article class="status-card reveal"><span>RELEASE STATUS</span><h3>当前材料范围</h3><ul><li class="done">代码与配置已整理</li><li class="done">语法及数据文件已检查</li><li class="pending">完整训练尚未重跑</li><li class="pending">权重与日志未归档</li><li class="pending">可视化图片授权待确认</li></ul></article>
+        </div>
+        <div class="paper-reference reveal"><span>ASSOCIATED RESEARCH TITLE</span><p>“An Enhanced DETR Framework with Multi-Scale Fusion and Spatial–Frequency Modeling for Object Detection”</p><small>当前仅提供研究题目与项目代码入口，论文全文暂不公开。</small></div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <div><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Enhanced DETR Research Explorer</strong></div>
+      <p>Research code and visual materials · Private workspace</p>
+      <a href="#top">返回顶部 ↑</a>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

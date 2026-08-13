@@ -1,0 +1,43 @@
+{
+  "status": "paper-reported; not regenerated during repository preparation",
+  "coco": {
+    "baseline": {"AP": 42.1, "AP50": 62.1, "AP75": 43.8, "APS": 20.6, "APM": 45.4, "APL": 61.1},
+    "full_model": {"AP": 46.3, "AP50": 69.6, "AP75": 48.8, "APS": 26.4, "APM": 51.4, "APL": 67.2}
+  },
+  "kitti_coco_style": {
+    "baseline": {"AP": 60.1, "AP50": 81.7, "AP75": 64.8, "APS": 37.9, "APM": 61.8, "APL": 72.3},
+    "full_model": {"AP": 66.9, "AP50": 88.4, "AP75": 73.1, "APS": 47.2, "APM": 68.4, "APL": 78.1}
+  },
+  "bifpn_depth": [
+    {"configuration": "DETR without MSFE", "layers": 0, "AP": 42.1, "APS": 20.6, "APM": 45.4, "APL": 61.1, "params_m": 41.525},
+    {"configuration": "CBAM + BiFPN", "layers": 1, "AP": 43.4, "APS": 21.9, "APM": 46.8, "APL": 62.3, "params_m": 43.226},
+    {"configuration": "CBAM + BiFPN", "layers": 2, "AP": 44.0, "APS": 22.5, "APM": 47.7, "APL": 63.2, "params_m": 43.969},
+    {"configuration": "CBAM + BiFPN", "layers": 3, "AP": 44.4, "APS": 23.0, "APM": 48.5, "APL": 64.0, "params_m": 44.712},
+    {"configuration": "CBAM + BiFPN", "layers": 4, "AP": 44.7, "APS": 23.4, "APM": 49.2, "APL": 64.8, "params_m": 45.454}
+  ],
+  "component_ablation": [
+    {"configuration": "Baseline DETR", "msfe": false, "ffcm": false, "dmha": false, "AP": 42.1, "AP50": 62.1, "AP75": 43.8, "APS": 20.6, "APM": 45.4, "APL": 61.1, "params_m": 41.525},
+    {"configuration": "MSFE only", "msfe": true, "ffcm": false, "dmha": false, "AP": 44.7, "AP50": 65.6, "AP75": 47.0, "APS": 23.4, "APM": 49.2, "APL": 64.8, "params_m": 45.454},
+    {"configuration": "FFCM only", "msfe": false, "ffcm": true, "dmha": false, "AP": 43.5, "AP50": 63.8, "AP75": 45.8, "APS": 22.0, "APM": 46.8, "APL": 62.7, "params_m": 155.015},
+    {"configuration": "DMHA only", "msfe": false, "ffcm": false, "dmha": true, "AP": 43.1, "AP50": 63.4, "AP75": 45.3, "APS": 21.6, "APM": 46.3, "APL": 62.2, "params_m": 41.507},
+    {"configuration": "MSFE + FFCM", "msfe": true, "ffcm": true, "dmha": false, "AP": 45.5, "AP50": 67.4, "AP75": 48.0, "APS": 25.2, "APM": 50.4, "APL": 66.0, "params_m": 158.945},
+    {"configuration": "MSFE + DMHA", "msfe": true, "ffcm": false, "dmha": true, "AP": 45.2, "AP50": 66.8, "AP75": 47.7, "APS": 24.7, "APM": 50.0, "APL": 65.5, "params_m": 45.437},
+    {"configuration": "FFCM + DMHA", "msfe": false, "ffcm": true, "dmha": true, "AP": 44.3, "AP50": 64.9, "AP75": 46.7, "APS": 22.9, "APM": 47.7, "APL": 63.5, "params_m": 154.998},
+    {"configuration": "Full model", "msfe": true, "ffcm": true, "dmha": true, "AP": 46.3, "AP50": 69.6, "AP75": 48.8, "APS": 26.4, "APM": 51.4, "APL": 67.2, "params_m": 158.927}
+  ],
+  "complexity": [
+    {"configuration": "Baseline DETR", "params_m": 41.525, "gflops": 86.7, "fps": 25.8, "peak_memory_gb": 5.6, "training_time_h": 31.4, "AP": 42.1, "APS": 20.6},
+    {"configuration": "MSFE only", "params_m": 45.454, "gflops": 118.9, "fps": 20.9, "peak_memory_gb": 6.7, "training_time_h": 37.8, "AP": 44.7, "APS": 23.4},
+    {"configuration": "FFCM only", "params_m": 155.015, "gflops": 163.5, "fps": 15.6, "peak_memory_gb": 9.4, "training_time_h": 52.6, "AP": 43.5, "APS": 22.0},
+    {"configuration": "DMHA only", "params_m": 41.507, "gflops": 94.2, "fps": 23.1, "peak_memory_gb": 6.1, "training_time_h": 34.8, "AP": 43.1, "APS": 21.6},
+    {"configuration": "Full model", "params_m": 158.927, "gflops": 201.8, "fps": 12.9, "peak_memory_gb": 11.2, "training_time_h": 64.3, "AP": 46.3, "APS": 26.4}
+  ],
+  "classwise": [
+    {"category": "traffic light", "baseline_ap": 27.4, "proposed_ap": 33.8, "gain": 6.4},
+    {"category": "stop sign", "baseline_ap": 45.1, "proposed_ap": 50.7, "gain": 5.6},
+    {"category": "bicycle", "baseline_ap": 35.8, "proposed_ap": 40.9, "gain": 5.1},
+    {"category": "bird", "baseline_ap": 32.5, "proposed_ap": 36.7, "gain": 4.2},
+    {"category": "person", "baseline_ap": 48.2, "proposed_ap": 51.4, "gain": 3.2},
+    {"category": "car", "baseline_ap": 52.6, "proposed_ap": 55.1, "gain": 2.5}
+  ]
+}
